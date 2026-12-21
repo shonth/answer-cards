@@ -20,7 +20,7 @@ app.post("/api/answer", async (request, reply) => {
   } catch (err) {
     if (err instanceof AnswerError) {
       request.log.error({ kind: err.kind, cause: err.cause }, err.message);
-      const status = err.kind === "config" ? 500 : 502;
+      const status = { config: 500, rate_limited: 429, busy: 503, upstream: 502, invalid_output: 502 }[err.kind];
       return reply.code(status).send({ error: err.message, kind: err.kind });
     }
     throw err;

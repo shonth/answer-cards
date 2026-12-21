@@ -23,7 +23,7 @@ export type AnswerResult = {
 };
 
 export class AnswerError extends Error {
-  readonly kind: "config" | "upstream" | "invalid_output";
+  readonly kind: "config" | "rate_limited" | "busy" | "upstream" | "invalid_output";
   constructor(kind: AnswerError["kind"], message: string, options?: ErrorOptions) {
     super(message, options);
     this.kind = kind;
@@ -68,6 +68,9 @@ export async function getAnswer(question: string): Promise<AnswerResult> {
       },
     });
   } catch (err) {
+    const status = (err as { status?: number }).status;
+    if (status === 429) throw new AnswerError("rate_limited", "Gemini quota reached.", { cause: err });
+    if (status === 503) throw new AnswerError("busy", "Gemini is busy right now.", { cause: err });
     throw new AnswerError("upstream", "The Gemini request failed.", { cause: err });
   }
 
