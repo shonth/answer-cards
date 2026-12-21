@@ -46,6 +46,14 @@ npm run typecheck
 npm run eval        # needs the server running
 ```
 
+Press Ctrl+C in each terminal to stop.
+
+### If it doesn't work
+
+- **"address already in use"**: an older server is still running. Stop it with Ctrl+C in its terminal, then start again.
+- **"The free Gemini quota is used up for now"**: the free tier has a daily request limit. Try again later, or use `/?demo`.
+- **"Can't reach the server"**: start `npm run server` before asking a question.
+
 ## Eval results
 
 `eval/questions.json` has 30 questions: 10 comparisons, 10 explanations, 4 that need live data, and 6 edge cases (vague, off-topic, prompt injection, Spanish). Run on Dec 20, 2026 with `gemini-helium`, Google Search off.
